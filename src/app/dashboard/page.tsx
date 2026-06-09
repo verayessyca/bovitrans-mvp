@@ -6,14 +6,7 @@ import StatsCards from '@/components/StatsCards'
 import AssignmentPanel from '@/components/AssignmentPanel'
 import Toast from '@/components/Toast'
 import { TransportRequest } from '@/lib/types'
-
-const statusLabel: Record<string, string> = {
-  pending:    'Pendiente',
-  assigned:   'Asignada',
-  in_transit: 'En Tránsito',
-  completed:  'Completada',
-  cancelled:  'Cancelada',
-}
+import { REQUEST_STATUS_LABELS as statusLabel } from '@/lib/constants'
 
 export default function DashboardPage() {
   const [requests, setRequests] = useState<TransportRequest[]>([])

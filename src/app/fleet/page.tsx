@@ -5,13 +5,7 @@ import Sidebar from '@/components/Sidebar'
 import TruckForm from '@/components/TruckForm'
 import Toast from '@/components/Toast'
 import { Truck } from '@/lib/types'
-
-const statusLabel: Record<string, string> = {
-  available:   'Disponible',
-  on_trip:     'En Viaje',
-  maintenance: 'Mantenimiento',
-  inactive:    'Inactivo',
-}
+import { TRUCK_STATUS_LABELS as statusLabel } from '@/lib/constants'
 
 export default function FleetPage() {
   const [trucks, setTrucks] = useState<Truck[]>([])

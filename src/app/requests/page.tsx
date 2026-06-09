@@ -4,14 +4,7 @@ import { useEffect, useState } from 'react'
 import Sidebar from '@/components/Sidebar'
 import Toast from '@/components/Toast'
 import { TransportRequest } from '@/lib/types'
-
-const statusLabel: Record<string, string> = {
-  pending:    'Pendiente',
-  assigned:   'Asignada',
-  in_transit: 'En Tránsito',
-  completed:  'Completada',
-  cancelled:  'Cancelada',
-}
+import { REQUEST_STATUS_LABELS as statusLabel } from '@/lib/constants'
 
 export default function RequestsPage() {
   const [requests, setRequests] = useState<TransportRequest[]>([])
