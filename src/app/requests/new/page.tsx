@@ -88,7 +88,7 @@ export default function NewRequestPage() {
   }, [selectingPoint])
 
   useEffect(() => {
-    if (!form.origin_lat || !form.destination_lat) return
+    if (!form.origin_address || !form.destination_address) return
     const dist = calculateHaversineDistance(
       form.origin_lat, form.origin_lng,
       form.destination_lat, form.destination_lng
@@ -110,8 +110,8 @@ export default function NewRequestPage() {
     const newErrors: Record<string, string> = {}
     if (!form.client_name.trim()) newErrors.client_name = 'El nombre del cliente es obligatorio'
     if (!form.cattle_count || form.cattle_count <= 0) newErrors.cattle_count = 'Debe ser mayor a 0'
-    if (!form.origin_lat) newErrors.origin = 'Seleccioná el punto de origen en el mapa'
-    if (!form.destination_lat) newErrors.destination = 'Seleccioná el punto de destino en el mapa'
+    if (!form.origin_address) newErrors.origin = 'Seleccioná el punto de origen en el mapa'
+    if (!form.destination_address) newErrors.destination = 'Seleccioná el punto de destino en el mapa'
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -194,7 +194,7 @@ export default function NewRequestPage() {
                   <div style={{ marginBottom: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ fontSize: '13px' }}>
-                        {form.origin_lat ? `✅ Origen: ${form.origin_lat.toFixed(4)}, ${form.origin_lng.toFixed(4)}` : '⭕ Origen no seleccionado'}
+                        {form.origin_address ? `✅ Origen: ${form.origin_address}` : '⭕ Origen no seleccionado'}
                       </span>
                       <button className="btn btn-secondary btn-sm"
                         onClick={() => setSelectingPoint('origin')}
@@ -207,7 +207,7 @@ export default function NewRequestPage() {
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ fontSize: '13px' }}>
-                        {form.destination_lat ? `✅ Destino: ${form.destination_lat.toFixed(4)}, ${form.destination_lng.toFixed(4)}` : '⭕ Destino no seleccionado'}
+                        {form.destination_address ? `✅ Destino: ${form.destination_address}` : '⭕ Destino no seleccionado'}
                       </span>
                       <button className="btn btn-secondary btn-sm"
                         onClick={() => setSelectingPoint('destination')}
