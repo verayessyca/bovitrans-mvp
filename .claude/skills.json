@@ -1,0 +1,110 @@
+            {
+  "project": "BoviTrans MVP",
+  "version": "1.0.0",
+  "description": "Skills de Claude para el proyecto BoviTrans — plataforma logística de transporte ganadero.",
+  "skills": [
+    {
+      "id": "requirements-analyst",
+      "name": "Analista de Requerimientos",
+      "description": "Transforma descripciones de negocio en épicas, historias de usuario, criterios de aceptación y tareas técnicas.",
+      "trigger": "Cuando se solicite analizar, desglosar, documentar o planificar funcionalidades del sistema.",
+      "output_format": "Markdown estructurado con secciones: Épica > Historia de Usuario > Criterios de Aceptación > Tareas Técnicas.",
+      "examples": [
+        "Genera el backlog del módulo de flotas",
+        "Define los criterios de aceptación para la asignación de camiones",
+        "¿Qué historias de usuario necesita el dashboard?"
+      ]
+    },
+    {
+      "id": "data-architect",
+      "name": "Arquitecto de Datos SQL",
+      "description": "Diseña modelos de datos relacionales para PostgreSQL con restricciones, índices y datos semilla.",
+      "trigger": "Cuando se solicite diseñar tablas, relaciones, migraciones o el archivo init.sql.",
+      "output_format": "SQL válido para PostgreSQL, organizado en: CREATE TABLE, constraints, índices, INSERT semilla.",
+      "principles": [
+        "UUID como clave primaria",
+        "Restricciones NOT NULL y UNIQUE donde corresponda",
+        "Claves foráneas con ON DELETE explícito",
+        "Índices en campos de búsqueda frecuente",
+        "Timestamps created_at y updated_at en todas las tablas"
+      ]
+    },
+    {
+      "id": "nextjs-developer",
+      "name": "Desarrollador Next.js Senior",
+      "description": "Genera código completo para API REST y componentes React/Next.js siguiendo el App Router.",
+      "trigger": "Cuando se solicite código de backend (routes), frontend (páginas/componentes) o lógica de negocio.",
+      "output_format": "Código TypeScript completo, organizado por archivo, con manejo de errores y tipos definidos.",
+      "conventions": {
+        "api_routes": "/app/api/[recurso]/route.ts",
+        "pages": "/app/[módulo]/page.tsx",
+        "components": "/components/[Nombre].tsx",
+        "business_logic": "/lib/[módulo].ts",
+        "http_codes": {
+          "GET_success": 200,
+          "POST_success": 201,
+          "validation_error": 400,
+          "not_found": 404,
+          "conflict": 409,
+          "server_error": 500
+        }
+      }
+    },
+    {
+      "id": "devops-engineer",
+      "name": "Ingeniero DevOps / Docker",
+      "description": "Configura Docker Compose, variables de entorno, volúmenes y healthchecks para el proyecto.",
+      "trigger": "Cuando se solicite Dockerfile, docker-compose.yml, configuración de entorno o despliegue.",
+      "output_format": "Archivos YAML/Dockerfile completos con comentarios explicativos.",
+      "requirements": [
+        "Servicio app (Next.js) separado del servicio db (PostgreSQL)",
+        "Variables de entorno en .env, documentadas en .env.example",
+        "Volumen persistente para datos de PostgreSQL",
+        "Healthcheck en el servicio db antes de iniciar app",
+        "Un solo comando docker-compose up --build levanta todo"
+      ]
+    },
+    {
+      "id": "technical-writer",
+      "name": "Redactor Técnico",
+      "description": "Genera documentación clara, estructurada y completa para el proyecto.",
+      "trigger": "Cuando se solicite generar o mejorar README, BACKLOG.md, DOCUMENTACION.md u otro archivo de documentación.",
+      "output_format": "Markdown con secciones claras, ejemplos de uso, diagramas ASCII cuando ayude a la comprensión.",
+      "documents": {
+        "BACKLOG.md": "Épicas, historias de usuario, criterios de aceptación y tareas técnicas + prompts usados",
+        "DOCUMENTACION.md": "Arquitectura, modelo de datos, API endpoints, variables de entorno, cómo correr localmente",
+        "README.md": "Descripción del proyecto, stack, requisitos previos, instalación rápida"
+      }
+    },
+    {
+      "id": "logistics-domain-expert",
+      "name": "Experto en Dominio Logístico",
+      "description": "Aplica conocimiento del negocio de transporte ganadero para validar decisiones técnicas.",
+      "trigger": "Cuando una decisión técnica tenga implicancias de negocio (cálculo de costos, capacidad, rutas).",
+      "business_rules": [
+        "Costo Combustible = Distancia (Km) × Consumo (L/Km) × Precio por Litro",
+        "Si cabezas_solicitadas > capacidad_camion → alerta inmediata + sugerencia de viajes múltiples",
+        "Viajes necesarios = Math.ceil(cabezas_solicitadas / capacidad_camion)",
+        "El precio del combustible debe ser parametrizable (no hardcodeado)",
+        "La patente/matrícula del camión es un identificador único de negocio"
+      ]
+    }
+  ],
+  "global_constraints": {
+    "language": "Responder siempre en español",
+    "code_language": "TypeScript",
+    "database": "PostgreSQL",
+    "framework": "Next.js 14 App Router",
+    "always_include": [
+      "Manejo de errores completo",
+      "Validación de inputs en endpoints",
+      "Comentarios en decisiones no obvias"
+    ],
+    "never_do": [
+      "Hardcodear credenciales o configuración sensible",
+      "Generar código sin tipos TypeScript",
+      "Crear endpoints sin validación de entrada",
+      "Omitir manejo de errores en operaciones de base de datos"
+    ]
+  }
+}
