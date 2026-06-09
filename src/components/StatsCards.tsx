@@ -7,11 +7,13 @@ import { formatCurrency } from '@/lib/calculations'
 export default function StatsCards() {
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
     fetch('/api/stats')
       .then(res => res.json())
       .then(json => setStats(json.data))
+      .catch(() => setError(true))
       .finally(() => setLoading(false))
   }, [])
 
@@ -23,6 +25,14 @@ export default function StatsCards() {
             <div style={{ width: '100%', height: '60px', background: '#f0f0f0', borderRadius: '8px' }} />
           </div>
         ))}
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="alert alert-warning" style={{ marginBottom: '24px' }}>
+        ⚠️ No se pudieron cargar las estadísticas. Verificá la conexión.
       </div>
     )
   }

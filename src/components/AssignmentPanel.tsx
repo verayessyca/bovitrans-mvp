@@ -44,6 +44,10 @@ export default function AssignmentPanel({ request, onSuccess, onCancel }: Assign
 
   const handleAssign = async () => {
     if (!selectedTruck) return
+    if (!fuelPrice || fuelPrice <= 0) {
+      setServerError('El precio de combustible debe ser mayor a 0')
+      return
+    }
     setLoading(true)
     setServerError('')
 
