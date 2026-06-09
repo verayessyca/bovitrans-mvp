@@ -96,7 +96,6 @@ export default function NewRequestPage() {
     setDistanceKm(dist)
     setForm(prev => ({ ...prev, distance_km: dist }))
 
-    // Trazar polilínea
     if (mapRef.current && leafletRef.current) {
       if (polylineRef.current) polylineRef.current.remove()
       polylineRef.current = leafletRef.current.polyline(
